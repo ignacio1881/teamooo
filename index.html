@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>Para Stacy ❤️</title>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Playfair+Display:ital@1&display=swap" rel="stylesheet">
+<style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: linear-gradient(180deg, #ffeef2 0%, #ffc9d5 100%); overflow: hidden; height: 100vh; width: 100vw; }
+
+  /* 1. INICIO */
+  #inicio { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(180deg, #1a0005 0%, #000 100%); display: flex; flex-direction: column; justify-content: center; align-items: center; z-index: 999; transition: opacity 1.5s ease; }
+  #portada { width: 70%; max-width: 350px; border-radius: 20px; box-shadow: 0 0 50px rgba(255,45,85,0.9); margin-bottom: 25px; }
+  #titulo-cancion { font-family: 'Dancing Script', cursive; color: #fff; font-size: 3.5em; margin-bottom: 30px; text-shadow: 0 0 20px #ff2d55; }
+  #btn-comenzar { font-family: 'Playfair Display', serif; background: linear-gradient(45deg, #ff2d55, #ff7a9a); color: white; border: none; padding: 18px 50px; font-size: 1.5em; border-radius: 50px; cursor: pointer; box-shadow: 0 8px 30px rgba(255,45,85,0.7); }
+
+  /* 2. PETALOS */
+.petalo { position: absolute; width: 15px; height: 15px; background: radial-gradient(circle, #ffb6c1 0%, #ff7a9a 100%); border-radius: 60% 0% 60% 0%; opacity: 0.8; animation: caer 12s infinite linear; z-index: 0; }
+  @keyframes caer { 0% { transform: translateY(-10vh) rotate(0deg); opacity: 0; } 10% { opacity: 0.9; } 100% { transform: translateY(110vh) rotate(720deg); opacity: 0; } }
+
+  /* 3. CONTENEDOR */
+  #contenedor { position: fixed; top: 0; left: 0; width: 100%; height: 100%; display: none; justify-content: center; align-items: center; z-index: 1; }
+  #mural { position: relative; width: 90%; height: 90%; }
+
+  /* 4. FOTOS CORAZON */
+.foto { position: absolute; width: 19%; height: 19%; object-fit: cover; border-radius: 15px; border: 4px solid white; box-shadow: 0 8px 30px rgba(255,105,180,0.7); opacity: 0; transform: translate(-50%, -50%) scale(0.1); animation: aparecer 2.5s forwards; }
+  @keyframes aparecer { 0% { opacity: 0; transform: translate(-50%, -50%) scale(0.1); } 100% { opacity: 1; transform: translate(-50%, -50%) scale(1); } }
+
+  /* 5. FRASE ENCIMA DE LAS FOTOS DECORADA */
+  #frase-medio { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); color: #fff; font-family: 'Playfair Display', serif; font-style: italic; font-size: 1.8em; text-align: center; text-shadow: 0 0 30px rgba(0,0,0,1), 0 0 15px #ff2d55; opacity: 0; z-index: 50; padding: 30px 35px; background: rgba(0,0,0,0.4); backdrop-filter: blur(12px); border-radius: 25px; border: 1px solid rgba(255,255,255,0.2); max-width: 90%; line-height: 1.6; transition: opacity 3s ease; }
+  #frase-medio.show { opacity: 1; }
+
+  /* 6. FINAL DECORADO */
+  #final { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #000; display: none; flex-direction: column; justify-content: center; align-items: center; color: white; text-align: center; padding: 20px; z-index: 20; }
+.te-amo { font-family: 'Dancing Script', cursive; font-size: 5.5em; animation: latir 1.5s infinite; color: #ff2d55; text-shadow: 0 0 30px #ff2d55; }
+.nombre { font-family: 'Dancing Script', cursive; font-size: 3.5em; color: #ff2d55; text-shadow: 0 0 20px #ff2d55; }
+.corazon { font-size: 5.5em; color: #ff2d55; animation: latir 1.5s infinite; }
+.frase-extra { font-family: 'Playfair Display', serif; font-style: italic; font-size: 1.3em; max-width: 85%; text-shadow: 0 0 15px rgba(255,255,255,0.5); margin: 20px 0; }
+.fecha { font-family: 'Playfair Display', serif; font-size: 1.3em; letter-spacing: 4px; }
+  @keyframes latir { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.15); } }
+
+  /* 7. TELON REALISTA */
+  #telon { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: repeating-linear-gradient(90deg, #8B0000 0px, #A50000 25px, #8B0000 50px); box-shadow: inset 0 0 150px rgba(0,0,0,0.7); z-index: 30; transform: translateY(-100%); transition: transform 4.5s; display: flex; justify-content: center; align-items: center; }
+  #telon::before { content: ''; position: absolute; width: 100%; height: 100%; background: repeating-linear-gradient(90deg, transparent 0px, rgba(255,255,255,0.08) 2px, transparent 4px); }
+  #telon.cerrar { transform: translateY(0); }
+  #texto-telon { font-family: 'Dancing Script', cursive; color: #FFD700; font-size: 4.5em; text-shadow: 0 0 25px rgba(0,0,0,0.9); opacity: 0; transition: opacity 2s 2.5s; }
+  #telon.cerrar #texto-telon { opacity: 1; }
+</style>
+</head>
+<body>
+
+<audio id="musica" src="cancion.mp3" preload="auto" loop></audio>
+
+<div id="inicio">
+  <img id="portada" src="https://i.imgur.com/4Ha9eVo.jpeg">
+  <div id="titulo-cancion">Those Eyes</div>
+  <button id="btn-comenzar">Comenzar ❤️</button>
+</div>
+
+<script>for(let i=0; i<40; i++){let p=document.createElement('div');p.className='petalo';p.style.left=Math.random()*100+'%';p.style.animationDelay=Math.random()*12+'s';document.body.appendChild(p);}</script>
+
+<div id="contenedor">
+  <div id="mural"></div>
+  <div id="frase-medio">Inexplicables sentimientos, pero cada recuerdo guarda un gran amor</div>
+</div>
+
+<div id="final">
+  <div class="te-amo">Te amo</div>
+  <div class="nombre">Stacy</div>
+  <div class="corazon">♡ I + S ♡</div>
+  <div class="fecha">03-01-2026</div>
+  <div class="frase-extra">“El hecho de amarnos no nos hace perfectos, lo perfecto que hace amarnos es que seamos nosotros”</div>
+</div>
+
+<div id="telon"><div id="texto-telon">Te amo Stacy</div></div>
+
+<script>
+  const fotos = [
+    "https://i.imgur.com/fz1jIyC.jpeg","https://i.imgur.com/Q1eLmU4.jpeg","https://i.imgur.com/ssrOGHY.jpeg",
+    "https://i.imgur.com/13XjUxE.jpeg","https://i.imgur.com/IjPhzy0.jpeg","https://i.imgur.com/uqOksJq.jpeg",
+    "https://i.imgur.com/ZPNBov8.jpeg","https://i.imgur.com/o59Zzs1.jpeg","https://i.imgur.com/0oectwM.jpeg",
+    "https://i.imgur.com/tAIuvP7.jpeg","https://i.imgur.com/CoR2fBg.jpeg","https://i.imgur.com/sBPZr7H.jpeg",
+    "https://i.imgur.com/RmSwO7N.jpeg","https://i.imgur.com/YvIhLjQ.jpeg","https://i.imgur.com/0DGG6Xy.jpeg"
+  ];
+
+  const posicionesCorazon = [];
+  for(let i = 0; i < 15; i++) {
+    let t = i * (Math.PI * 2 / 15);
+    let x = 16 * Math.pow(Math.sin(t), 3);
+    let y = 13 * Math.cos(t) - 5 * Math.cos(2*t) - 2 * Math.cos(3*t) - Math.cos(4*t);
+    posicionesCorazon.push({ x: 50 + x * 2.6, y: 50 - y * 2.6 });
+  }
+
+  document.getElementById('btn-comenzar').onclick = function() {
+    document.getElementById('inicio').style.opacity = '0';
+    setTimeout(() => { document.getElementById('inicio').style.display = 'none'; }, 1500);
+    document.getElementById('contenedor').style.display = 'flex';
+
+    document.getElementById('musica').play();
+
+    const mural = document.getElementById('mural');
+    let delay = 600;
+    fotos.forEach((src, i) => {
+      setTimeout(() => {
+        const img = document.createElement('img');
+        img.src = src; img.className = 'foto';
+        img.style.left = posicionesCorazon[i].x + '%';
+        img.style.top = posicionesCorazon[i].y + '%';
+        mural.appendChild(img);
+
+        if(i === 14) {
+          setTimeout(() => {
+            document.getElementById('frase-medio').classList.add('show'); // AQUI APARECE LA FRASE SOBRE LAS FOTOS
+            setTimeout(() => {
+              document.getElementById('contenedor').style.display = 'none';
+              document.getElementById('final').style.display = 'flex';
+              setTimeout(() => {
+                document.getElementById('final').style.display = 'none';
+                document.getElementById('telon').classList.add('cerrar');
+              }, 9000);
+            }, 7000);
+          }, 2500);
+        }
+      }, delay);
+      delay += 1700;
+    });
+  };
+</script>
+</body>
+</html>
